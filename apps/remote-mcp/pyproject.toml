@@ -1,0 +1,24 @@
+[project]
+name = "agentkit-remote-mcp"
+version = "0.1.0"
+description = "AgentKit remote MCP (Streamable HTTP) server protected by Clerk OAuth. Deployed, not published."
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+  "agentkit-core>=0.1.0",
+  "httpx>=0.29.0",
+  "mcp>=2.3.0",
+  "pyjwt[crypto]>=2.15.1",
+  "starlette>=1.10.0",
+  "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+agentkit-remote-mcp = "agentkit_remote_mcp.app:main"
+
+[tool.uv.sources]
+agentkit-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.11.0,<0.12"]
+build-backend = "uv_build"

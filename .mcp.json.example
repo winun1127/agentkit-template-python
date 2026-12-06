@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "agentkit": {
+      "command": "uv",
+      "args": ["run", "agentkit-mcp"],
+      "env": {
+        "AGENTKIT_API_KEY": "<api-key>"
+      }
+    }
+  }
+}

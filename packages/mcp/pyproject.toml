@@ -1,0 +1,18 @@
+[project]
+name = "agentkit-mcp"
+version = "0.1.0"
+description = "AgentKit local MCP (stdio) server backed by agentkit-core."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["agentkit-core>=0.1.0", "mcp>=2.3.0"]
+
+[project.scripts]
+agentkit-mcp = "agentkit_mcp.server:main"
+
+[tool.uv.sources]
+agentkit-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.11.0,<0.12"]
+build-backend = "uv_build"

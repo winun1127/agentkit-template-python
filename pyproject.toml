@@ -1,0 +1,41 @@
+[project]
+name = "agentkit-workspace"
+version = "0.0.0"
+requires-python = ">=3.11"
+dependencies = ["agentkit-core", "agentkit", "agentkit-mcp", "agentkit-remote-mcp"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*", "apps/*"]
+
+[tool.uv.sources]
+agentkit-core = { workspace = true }
+agentkit = { workspace = true }
+agentkit-mcp = { workspace = true }
+agentkit-remote-mcp = { workspace = true }
+
+[dependency-groups]
+dev = ["pyright>=1.1.414", "pytest>=9.2.0", "ruff>=0.17.6"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ASYNC", "PT"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["agentkit_core", "agentkit_cli", "agentkit_mcp", "agentkit_remote_mcp"]
+
+[tool.pyright]
+include = ["packages", "apps", "scripts"]
+exclude = ["**/.venv", "**/__pycache__"]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+testpaths = ["packages", "apps"]
+addopts = ["--import-mode=importlib"]

@@ -1,0 +1,12 @@
+[project]
+name = "agentkit-core"
+version = "0.1.0"
+description = "Shared schemas and operations for AgentKit."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.29.0", "pydantic>=2.14.4"]
+
+[build-system]
+requires = ["uv_build>=0.11.0,<0.12"]
+build-backend = "uv_build"
